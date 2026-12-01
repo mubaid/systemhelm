@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.venv/
+.env
+*.egg
+
+# Node
+node_modules/
+dist/
+frontend/dist/
+frontend/build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+*.xml
+# E2E run output: fixtures are regenerated, artifacts are per-run evidence
+e2e/fixtures/
+e2e/artifacts/
+
+# Build
+backend/app/static/
+
+# OS
+.DS_Store
+Thumbs.db
+.gstack/
+.sisyphus/
+test-results/
+
+# Tool-specific (opencode)
+.agents/
+omo/
+skills-lock.json
+
+# Local worktrees & agent scratch
+.worktrees/
+.superpowers/
+.memsearch/
+run_b.out
+PLAN.md
+plan_reveiwed.md

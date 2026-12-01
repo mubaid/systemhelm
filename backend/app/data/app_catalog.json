@@ -1,0 +1,2017 @@
+[
+  {
+    "id": "nginx",
+    "name": "Nginx",
+    "category": "Web Servers",
+    "description": "High-performance HTTP server and reverse proxy. Lightweight, handles thousands of concurrent connections.",
+    "packages": ["nginx"],
+    "icon": "Globe",
+    "post_install": "systemctl enable --now nginx",
+    "post_uninstall": "systemctl disable --now nginx 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "apache2",
+    "name": "Apache",
+    "category": "Web Servers",
+    "description": "The world's most popular web server. Mature, stable, highly configurable with extensive module ecosystem.",
+    "packages": ["apache2"],
+    "icon": "Globe",
+    "post_install": "systemctl enable --now apache2",
+    "post_uninstall": "systemctl disable --now apache2 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "caddy",
+    "name": "Caddy",
+    "category": "Web Servers",
+    "description": "Modern web server with automatic HTTPS. Simple configuration, built-in reverse proxy.",
+    "packages": ["caddy"],
+    "icon": "Globe",
+    "post_install": "systemctl enable --now caddy",
+    "post_uninstall": "systemctl disable --now caddy 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "lighttpd",
+    "name": "lighttpd",
+    "category": "Web Servers",
+    "description": "Lightweight, secure, fast web server. Optimized for high-performance environments with low memory footprint.",
+    "packages": ["lighttpd"],
+    "icon": "Globe",
+    "post_install": "systemctl enable --now lighttpd",
+    "post_uninstall": "systemctl disable --now lighttpd 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "varnish",
+    "name": "Varnish Cache",
+    "category": "Web Servers",
+    "description": "High-performance HTTP accelerator. Caches content in memory, dramatically speeding up website delivery.",
+    "packages": ["varnish"],
+    "icon": "Globe",
+    "post_install": "systemctl enable --now varnish",
+    "post_uninstall": "systemctl disable --now varnish 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "haproxy",
+    "name": "HAProxy",
+    "category": "Web Servers",
+    "description": "Enterprise-grade TCP/HTTP load balancer. High availability, health checking, SSL termination.",
+    "packages": ["haproxy"],
+    "icon": "Globe",
+    "post_install": "systemctl enable --now haproxy",
+    "post_uninstall": "systemctl disable --now haproxy 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "traefik",
+    "name": "Traefik",
+    "category": "Web Servers",
+    "description": "Cloud-native reverse proxy and load balancer. Auto-discovers services, automatic Let's Encrypt.",
+    "packages": ["traefik"],
+    "icon": "Globe",
+    "post_install": "systemctl enable --now traefik 2>/dev/null",
+    "post_uninstall": "systemctl disable --now traefik 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "darkhttpd",
+    "name": "darkhttpd",
+    "category": "Web Servers",
+    "description": "Small, static web server. Single binary, no configuration needed, ideal for serving static files.",
+    "packages": ["darkhttpd"],
+    "icon": "Globe"
+  },
+  {
+    "id": "nginx-extras",
+    "name": "Nginx Extras",
+    "category": "Web Servers",
+    "description": "Nginx with additional modules. Includes Lua, image filter, GeoIP, and more third-party modules.",
+    "packages": ["nginx-extras"],
+    "icon": "Globe",
+    "post_install": "systemctl enable --now nginx",
+    "post_uninstall": "systemctl disable --now nginx 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "apache2-utils",
+    "name": "Apache Utils",
+    "category": "Web Servers",
+    "description": "Apache HTTP server utility programs. Includes htpasswd, ab benchmarking, htdigest, and more.",
+    "packages": ["apache2-utils"],
+    "icon": "Wrench"
+  },
+  {
+    "id": "nginx-proxy-manager",
+    "name": "Nginx Proxy Manager",
+    "category": "Web Servers",
+    "description": "Docker-based Nginx proxy manager with web UI. Reverse proxy, SSL certificates, access lists.",
+    "packages": ["docker.io", "docker-compose"],
+    "icon": "Globe",
+    "post_install": "docker run -d --name npm --restart always -p 80:80 -p 81:81 -p 443:443 -v npm_data:/data -v npm_letsencrypt:/etc/letsencrypt jc21/nginx-proxy-manager:latest",
+    "post_uninstall": "docker stop npm 2>/dev/null; docker rm npm 2>/dev/null; docker volume rm npm_data npm_letsencrypt 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "mariadb",
+    "name": "MariaDB",
+    "category": "Databases",
+    "description": "Drop-in replacement for MySQL. Community-developed, fast, reliable relational database server.",
+    "packages": ["mariadb-server"],
+    "icon": "Database",
+    "post_install": "systemctl enable --now mariadb",
+    "post_uninstall": "systemctl disable --now mariadb 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "category": "Databases",
+    "description": "Advanced open-source relational database. ACID compliant, extensible, ideal for complex queries.",
+    "packages": ["postgresql"],
+    "icon": "Database",
+    "post_install": "systemctl enable --now postgresql",
+    "post_uninstall": "systemctl disable --now postgresql 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "category": "Databases",
+    "description": "In-memory data store used as database, cache, and message broker. Extremely fast with rich data structures.",
+    "packages": ["redis-server"],
+    "icon": "Database",
+    "post_install": "systemctl enable --now redis-server",
+    "post_uninstall": "systemctl disable --now redis-server 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "sqlite3",
+    "name": "SQLite",
+    "category": "Databases",
+    "description": "Self-contained, serverless, zero-configuration SQL database engine. Single file, perfect for lightweight apps.",
+    "packages": ["sqlite3"],
+    "icon": "Database"
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "category": "Databases",
+    "description": "Document-oriented NoSQL database. Schema-flexible, horizontally scalable, ideal for JSON-like data.",
+    "packages": ["mongodb"],
+    "icon": "Database",
+    "post_install": "systemctl enable --now mongod",
+    "post_uninstall": "systemctl disable --now mongod 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "influxdb",
+    "name": "InfluxDB",
+    "category": "Databases",
+    "description": "Purpose-built time series database. High write and query throughput, ideal for metrics and IoT data.",
+    "packages": ["influxdb"],
+    "icon": "Database",
+    "post_install": "systemctl enable --now influxdb",
+    "post_uninstall": "systemctl disable --now influxdb 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "elasticsearch",
+    "name": "Elasticsearch",
+    "category": "Databases",
+    "description": "Distributed search and analytics engine. Full-text search, log analysis, real-time data aggregation.",
+    "packages": ["elasticsearch"],
+    "icon": "Database",
+    "post_install": "systemctl enable --now elasticsearch",
+    "post_uninstall": "systemctl disable --now elasticsearch 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "memcached",
+    "name": "Memcached",
+    "category": "Databases",
+    "description": "High-performance distributed memory caching system. Speed up dynamic web applications by caching data.",
+    "packages": ["memcached"],
+    "icon": "Database",
+    "post_install": "systemctl enable --now memcached",
+    "post_uninstall": "systemctl disable --now memcached 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "phpmyadmin",
+    "name": "phpMyAdmin",
+    "category": "Databases",
+    "description": "Web-based MySQL/MariaDB administration tool. Manage databases, tables, users, and SQL queries.",
+    "packages": ["phpmyadmin"],
+    "icon": "Database",
+    "post_install": "echo 'Access at http://your-server/phpmyadmin'"
+  },
+  {
+    "id": "adminer",
+    "name": "Adminer",
+    "category": "Databases",
+    "description": "Lightweight database management in a single PHP file. Supports MySQL, PostgreSQL, SQLite, and more.",
+    "packages": ["adminer"],
+    "icon": "Database",
+    "post_install": "echo 'Access at http://your-server/adminer'"
+  },
+  {
+    "id": "pgadmin4",
+    "name": "pgAdmin 4",
+    "category": "Databases",
+    "description": "Advanced PostgreSQL administration and management tool. Web-based interface for database management.",
+    "packages": ["pgadmin4"],
+    "icon": "Database",
+    "post_install": "echo 'Access pgAdmin at http://your-server/pgadmin4'"
+  },
+  {
+    "id": "phpredis-admin",
+    "name": "phpRedisAdmin",
+    "category": "Databases",
+    "description": "Web interface for Redis key-value store. Manage Redis data, monitor performance, and debug.",
+    "packages": ["phpredisadmin"],
+    "icon": "Database",
+    "post_install": "echo 'Access at http://your-server/phpredisadmin'"
+  },
+  {
+    "id": "php",
+    "name": "PHP",
+    "category": "Development",
+    "description": "Popular server-side scripting language. Powers WordPress, Laravel, and thousands of web applications.",
+    "packages": ["php", "php-fpm", "php-mysql", "php-pgsql", "php-sqlite3", "php-curl", "php-gd", "php-mbstring", "php-xml", "php-zip"],
+    "icon": "Code",
+    "post_install": "systemctl enable --now php*-fpm 2>/dev/null; echo 'PHP installed. Configure with your web server.'"
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "category": "Development",
+    "description": "JavaScript runtime built on Chrome's V8 engine. Run JavaScript server-side, build APIs and web apps.",
+    "packages": ["nodejs", "npm"],
+    "icon": "Code"
+  },
+  {
+    "id": "python3",
+    "name": "Python 3",
+    "category": "Development",
+    "description": "Versatile programming language with extensive libraries. Ideal for web development, scripting, and data science.",
+    "packages": ["python3", "python3-pip", "python3-venv"],
+    "icon": "Code"
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "category": "Development",
+    "description": "Distributed version control system. Track code changes, collaborate with teams, manage software projects.",
+    "packages": ["git"],
+    "icon": "GitBranch"
+  },
+  {
+    "id": "golang",
+    "name": "Go",
+    "category": "Development",
+    "description": "Statically typed, compiled language by Google. Fast compilation, excellent concurrency, single binary output.",
+    "packages": ["golang"],
+    "icon": "Code"
+  },
+  {
+    "id": "rust",
+    "name": "Rust",
+    "category": "Development",
+    "description": "Systems programming language with memory safety guarantees. Zero-cost abstractions, no garbage collector.",
+    "packages": ["rustc", "cargo"],
+    "icon": "Code"
+  },
+  {
+    "id": "ruby",
+    "name": "Ruby",
+    "category": "Development",
+    "description": "Dynamic, open-source programming language. Powers Ruby on Rails web framework, elegant and productive.",
+    "packages": ["ruby", "ruby-dev"],
+    "icon": "Code"
+  },
+  {
+    "id": "perl",
+    "name": "Perl",
+    "category": "Development",
+    "description": "Powerful text processing language. Excellent for system administration, scripting, and data extraction.",
+    "packages": ["perl"],
+    "icon": "Code"
+  },
+  {
+    "id": "openjdk",
+    "name": "OpenJDK (Java)",
+    "category": "Development",
+    "description": "Open-source Java Development Kit. Run Java applications, compile code, power enterprise software.",
+    "packages": ["openjdk-17-jdk"],
+    "icon": "Code"
+  },
+  {
+    "id": "maven",
+    "name": "Apache Maven",
+    "category": "Development",
+    "description": "Build automation tool for Java projects. Dependency management, project configuration, build lifecycle.",
+    "packages": ["maven"],
+    "icon": "Code"
+  },
+  {
+    "id": "gradle",
+    "name": "Gradle",
+    "category": "Development",
+    "description": "Build tool for Java, Kotlin, and more. Fast, flexible, incremental builds with powerful dependency management.",
+    "packages": ["gradle"],
+    "icon": "Code"
+  },
+  {
+    "id": "cmake",
+    "name": "CMake",
+    "category": "Development",
+    "description": "Cross-platform build system generator. Manages compilation process across different build environments.",
+    "packages": ["cmake"],
+    "icon": "Code"
+  },
+  {
+    "id": "build-essential",
+    "name": "Build Essentials",
+    "category": "Development",
+    "description": "Essential packages for compiling software. Includes gcc, g++, make, and dpkg-dev.",
+    "packages": ["build-essential"],
+    "icon": "Code"
+  },
+  {
+    "id": "gitea",
+    "name": "Gitea",
+    "category": "Development",
+    "description": "Painless self-hosted Git service. Lightweight GitHub alternative written in Go. Easy to install and run.",
+    "packages": ["gitea"],
+    "icon": "GitBranch",
+    "post_install": "systemctl enable --now gitea",
+    "post_uninstall": "systemctl disable --now gitea 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "gitlab",
+    "name": "GitLab CE",
+    "category": "Development",
+    "description": "Complete DevOps platform. Source code management, CI/CD, issue tracking, code review, and more.",
+    "packages": ["gitlab-ce"],
+    "icon": "GitBranch",
+    "post_install": "echo 'Configure GitLab at http://your-server. First visit sets root password.'",
+    "post_uninstall": "gitlab-ctl uninstall 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "forgejo",
+    "name": "Forgejo",
+    "category": "Development",
+    "description": "Lightweight self-hosted Git forge. Fork of Gitea focused on community governance and sustainability.",
+    "packages": ["forgejo"],
+    "icon": "GitBranch",
+    "post_install": "systemctl enable --now forgejo",
+    "post_uninstall": "systemctl disable --now forgejo 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "svn",
+    "name": "Subversion (SVN)",
+    "category": "Development",
+    "description": "Centralized version control system. Track changes in source code and other files over time.",
+    "packages": ["subversion"],
+    "icon": "GitBranch"
+  },
+  {
+    "id": "jenkins",
+    "name": "Jenkins",
+    "category": "Development",
+    "description": "Open-source automation server. Build, test, and deploy software with powerful plugin ecosystem.",
+    "packages": ["jenkins"],
+    "icon": "Settings",
+    "post_install": "systemctl enable --now jenkins",
+    "post_uninstall": "systemctl disable --now jenkins 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "sonarqube",
+    "name": "SonarQube",
+    "category": "Development",
+    "description": "Continuous code quality inspection. Detect bugs, vulnerabilities, and code smells across 30+ languages.",
+    "packages": ["sonarqube"],
+    "icon": "Settings",
+    "post_install": "systemctl enable --now sonarqube",
+    "post_uninstall": "systemctl disable --now sonarqube 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "strapi",
+    "name": "Strapi",
+    "category": "Development",
+    "description": "Open-source headless CMS. Build APIs in minutes with a customizable admin panel.",
+    "packages": ["strapi"],
+    "icon": "Code",
+    "post_install": "echo 'Start with: strapi new my-project && cd my-project && strapi develop'"
+  },
+  {
+    "id": "pm2",
+    "name": "PM2",
+    "category": "Development",
+    "description": "Production process manager for Node.js. Load balancing, zero-downtime reloads, log management.",
+    "packages": ["pm2"],
+    "icon": "Settings"
+  },
+  {
+    "id": "composer",
+    "name": "Composer",
+    "category": "Development",
+    "description": "Dependency manager for PHP. Manage project dependencies, autoload classes, install packages.",
+    "packages": ["composer"],
+    "icon": "Code"
+  },
+  {
+    "id": "yarn",
+    "name": "Yarn",
+    "category": "Development",
+    "description": "Fast, reliable, secure dependency management for JavaScript. Alternative to npm.",
+    "packages": ["yarn"],
+    "icon": "Code"
+  },
+  {
+    "id": "pnpm",
+    "name": "pnpm",
+    "category": "Development",
+    "description": "Fast, disk-space efficient package manager for Node.js. Hard links save gigabytes of disk space.",
+    "packages": ["pnpm"],
+    "icon": "Code"
+  },
+  {
+    "id": "eslint",
+    "name": "ESLint",
+    "category": "Development",
+    "description": "Pluggable JavaScript linter. Find and fix problems in your JavaScript and TypeScript code.",
+    "packages": ["eslint"],
+    "icon": "CheckSquare"
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "category": "Development",
+    "description": "Typed superset of JavaScript. Compile to plain JavaScript, catch errors early, improve tooling.",
+    "packages": ["typescript"],
+    "icon": "Code"
+  },
+  {
+    "id": "phpunit",
+    "name": "PHPUnit",
+    "category": "Development",
+    "description": "Unit testing framework for PHP. Write and run automated tests for PHP applications.",
+    "packages": ["phpunit"],
+    "icon": "CheckSquare"
+  },
+  {
+    "id": "docker-ce",
+    "name": "Docker",
+    "category": "Infrastructure",
+    "description": "Container platform for building, shipping, and running distributed applications. Lightweight, isolated environments.",
+    "packages": ["docker.io", "docker-compose"],
+    "icon": "Container",
+    "post_install": "systemctl enable --now docker",
+    "post_uninstall": "systemctl disable --now docker 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "portainer",
+    "name": "Portainer",
+    "category": "Infrastructure",
+    "description": "Lightweight management UI for Docker. Manage containers, images, networks, and volumes from a web interface.",
+    "packages": ["docker.io"],
+    "icon": "Container",
+    "post_install": "docker volume create portainer_data && docker run -d --name portainer --restart always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data -p 9000:9000 portainer/portainer-ce:latest",
+    "post_uninstall": "docker stop portainer 2>/dev/null; docker rm portainer 2>/dev/null; docker volume rm portainer_data 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "openssh",
+    "name": "OpenSSH Server",
+    "category": "Infrastructure",
+    "description": "Secure Shell server for remote login and command execution. Encrypted network communications.",
+    "packages": ["openssh-server"],
+    "icon": "Shield",
+    "post_install": "systemctl enable --now ssh",
+    "post_uninstall": "systemctl disable --now ssh 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "wireguard",
+    "name": "WireGuard",
+    "category": "Infrastructure",
+    "description": "Modern, fast VPN protocol. Simple setup, state-of-the-art cryptography, faster than OpenVPN.",
+    "packages": ["wireguard", "wireguard-tools"],
+    "icon": "GlobeLock",
+    "post_install": "systemctl enable --now wg-quick@wg0 2>/dev/null; echo 'Configure /etc/wireguard/wg0.conf before starting.'"
+  },
+  {
+    "id": "ufw",
+    "name": "UFW Firewall",
+    "category": "Infrastructure",
+    "description": "Uncomplicated Firewall. Easy-to-use interface for managing iptables rules. Protect your server from unauthorized access.",
+    "packages": ["ufw"],
+    "icon": "Shield",
+    "post_install": "echo 'Enable with: ufw allow 22 && ufw enable'"
+  },
+  {
+    "id": "ansible",
+    "name": "Ansible",
+    "category": "Infrastructure",
+    "description": "IT automation engine. Configure systems, deploy software, orchestrate complex IT tasks.",
+    "packages": ["ansible"],
+    "icon": "Settings"
+  },
+  {
+    "id": "supervisor",
+    "name": "Supervisor",
+    "category": "Infrastructure",
+    "description": "Process control system. Monitor and control Unix processes, auto-restart on failure.",
+    "packages": ["supervisor"],
+    "icon": "Settings",
+    "post_install": "systemctl enable --now supervisor",
+    "post_uninstall": "systemctl disable --now supervisor 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "cups",
+    "name": "CUPS Print Server",
+    "category": "Infrastructure",
+    "description": "Common UNIX Printing System. Turn your server into a network print server for shared printing.",
+    "packages": ["cups"],
+    "icon": "Printer",
+    "post_install": "systemctl enable --now cups",
+    "post_uninstall": "systemctl disable --now cups 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "cockpit",
+    "name": "Cockpit",
+    "category": "Infrastructure",
+    "description": "Server management web interface. Monitor and administer servers through a modern browser-based UI.",
+    "packages": ["cockpit"],
+    "icon": "LayoutDashboard",
+    "post_install": "systemctl enable --now cockpit.socket",
+    "post_uninstall": "systemctl disable --now cockpit.socket 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "webmin",
+    "name": "Webmin",
+    "category": "Infrastructure",
+    "description": "Web-based system administration interface. Manage users, Apache, DNS, file sharing, and more.",
+    "packages": ["webmin"],
+    "icon": "LayoutDashboard",
+    "post_install": "systemctl enable --now webmin",
+    "post_uninstall": "systemctl disable --now webmin 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "ajenti",
+    "name": "Ajenti",
+    "category": "Infrastructure",
+    "description": "Simple, beautiful server admin panel. Manage websites, databases, files, and system settings.",
+    "packages": ["ajenti"],
+    "icon": "LayoutDashboard",
+    "post_install": "systemctl enable --now ajenti",
+    "post_uninstall": "systemctl disable --now ajenti 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "wireguard-ui",
+    "name": "WireGuard UI",
+    "category": "Infrastructure",
+    "description": "Web UI for WireGuard peer management. Add/remove peers, QR codes, configuration download.",
+    "packages": ["wg-ui"],
+    "icon": "GlobeLock",
+    "post_install": "systemctl enable --now wg-ui",
+    "post_uninstall": "systemctl disable --now wg-ui 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "fail2ban",
+    "name": "Fail2ban",
+    "category": "Security",
+    "description": "Intrusion prevention system that scans log files and bans IPs showing malicious signs like too many failed login attempts.",
+    "packages": ["fail2ban"],
+    "icon": "Shield",
+    "post_install": "systemctl enable --now fail2ban",
+    "post_uninstall": "systemctl disable --now fail2ban 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "certbot",
+    "name": "Certbot (Let's Encrypt)",
+    "category": "Security",
+    "description": "Free SSL/TLS certificates from Let's Encrypt. Automate HTTPS for your web server with automatic renewal.",
+    "packages": ["certbot"],
+    "icon": "Shield"
+  },
+  {
+    "id": "certbot-nginx",
+    "name": "Certbot for Nginx",
+    "category": "Security",
+    "description": "Let's Encrypt plugin for Nginx. Automatic HTTPS certificate setup and renewal for Nginx sites.",
+    "packages": ["certbot", "python3-certbot-nginx"],
+    "icon": "Shield"
+  },
+  {
+    "id": "certbot-apache",
+    "name": "Certbot for Apache",
+    "category": "Security",
+    "description": "Let's Encrypt plugin for Apache. Automatic HTTPS certificate setup and renewal for Apache virtual hosts.",
+    "packages": ["certbot", "python3-certbot-apache"],
+    "icon": "Shield"
+  },
+  {
+    "id": "unattended-upgrades",
+    "name": "Unattended Upgrades",
+    "category": "Security",
+    "description": "Automatically install security updates. Keep your server patched without manual intervention.",
+    "packages": ["unattended-upgrades"],
+    "icon": "Shield",
+    "post_install": "dpkg-reconfigure -plow unattended-upgrades"
+  },
+  {
+    "id": "rkhunter",
+    "name": "rkhunter",
+    "category": "Security",
+    "description": "Rootkit detector and system scanner. Checks for rootkits, backdoors, and local exploits.",
+    "packages": ["rkhunter"],
+    "icon": "Shield"
+  },
+  {
+    "id": "clamav",
+    "name": "ClamAV",
+    "category": "Security",
+    "description": "Open-source antivirus engine. Detect trojans, viruses, malware, and other malicious threats.",
+    "packages": ["clamav", "clamav-daemon"],
+    "icon": "Shield",
+    "post_install": "systemctl enable --now clamav-freshclam; freshclam",
+    "post_uninstall": "systemctl disable --now clamav-freshclam 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "lynis",
+    "name": "Lynis",
+    "category": "Security",
+    "description": "Security auditing tool for Unix systems. Scans for vulnerabilities, misconfigurations, and compliance issues.",
+    "packages": ["lynis"],
+    "icon": "Shield"
+  },
+  {
+    "id": "nmap",
+    "name": "Nmap",
+    "category": "Security",
+    "description": "Network exploration and security auditing tool. Discover hosts, services, open ports, and vulnerabilities.",
+    "packages": ["nmap"],
+    "icon": "Search"
+  },
+  {
+    "id": "modsecurity",
+    "name": "ModSecurity",
+    "category": "Security",
+    "description": "Web application firewall (WAF). Protect web apps from common attacks like XSS and SQL injection.",
+    "packages": ["libapache2-mod-security2"],
+    "icon": "Shield",
+    "post_install": "systemctl reload apache2",
+    "post_uninstall": "systemctl reload apache2 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "auditd",
+    "name": "Audit Daemon",
+    "category": "Security",
+    "description": "Linux auditing system. Track security-relevant events, file access, system calls for compliance.",
+    "packages": ["auditd"],
+    "icon": "Shield",
+    "post_install": "systemctl enable --now auditd",
+    "post_uninstall": "systemctl disable --now auditd 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "apparmor",
+    "name": "AppArmor",
+    "category": "Security",
+    "description": "Linux Security Module for mandatory access control. Restrict programs to a limited set of resources.",
+    "packages": ["apparmor", "apparmor-utils"],
+    "icon": "Shield",
+    "post_install": "systemctl enable --now apparmor",
+    "post_uninstall": "systemctl disable --now apparmor 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "openssl",
+    "name": "OpenSSL",
+    "category": "Security",
+    "description": "Toolkit for TLS/SSL and cryptography. Generate certificates, keys, encrypt/decrypt data.",
+    "packages": ["openssl"],
+    "icon": "KeyRound"
+  },
+  {
+    "id": "gpg",
+    "name": "GnuPG",
+    "category": "Security",
+    "description": "GNU Privacy Guard — encryption and signing tool. OpenPGP standard implementation.",
+    "packages": ["gnupg"],
+    "icon": "KeyRound"
+  },
+  {
+    "id": "hashcat",
+    "name": "Hashcat",
+    "category": "Security",
+    "description": "Advanced password recovery tool. GPU-accelerated, supports 300+ hash types for security auditing.",
+    "packages": ["hashcat"],
+    "icon": "KeyRound"
+  },
+  {
+    "id": "john",
+    "name": "John the Ripper",
+    "category": "Security",
+    "description": "Password security auditing tool. Detect weak passwords, test password policy strength.",
+    "packages": ["john"],
+    "icon": "KeyRound"
+  },
+  {
+    "id": "acme-sh",
+    "name": "acme.sh",
+    "category": "Security",
+    "description": "Pure Unix shell script for ACME Let's Encrypt. Lightweight, automatic certificate renewal.",
+    "packages": ["acme.sh"],
+    "icon": "Shield"
+  },
+  {
+    "id": "nextcloud",
+    "name": "Nextcloud",
+    "category": "File Sharing",
+    "description": "Self-hosted productivity platform. File sync, calendar, contacts, and collaboration — your own cloud.",
+    "packages": ["nextcloud"],
+    "icon": "Cloud",
+    "post_install": "echo 'Configure Nextcloud via web interface at http://your-server/nextcloud'"
+  },
+  {
+    "id": "samba",
+    "name": "Samba",
+    "category": "File Sharing",
+    "description": "File and print services for Windows interoperability. Share files between Linux and Windows machines on your network.",
+    "packages": ["samba"],
+    "icon": "FolderOpen",
+    "post_install": "systemctl enable --now smbd",
+    "post_uninstall": "systemctl disable --now smbd 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "nfs-kernel-server",
+    "name": "NFS Server",
+    "category": "File Sharing",
+    "description": "Network File System server. Share directories across Linux/Unix machines with high performance.",
+    "packages": ["nfs-kernel-server"],
+    "icon": "FolderOpen",
+    "post_install": "systemctl enable --now nfs-kernel-server",
+    "post_uninstall": "systemctl disable --now nfs-kernel-server 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "vsftpd",
+    "name": "vsftpd",
+    "category": "File Sharing",
+    "description": "Very Secure FTP Daemon. Lightweight, fast FTP server for file transfers.",
+    "packages": ["vsftpd"],
+    "icon": "FolderOpen",
+    "post_install": "systemctl enable --now vsftpd",
+    "post_uninstall": "systemctl disable --now vsftpd 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "proftpd",
+    "name": "ProFTPD",
+    "category": "File Sharing",
+    "description": "Highly configurable FTP server. Virtual hosts, TLS encryption, LDAP/SQL authentication support.",
+    "packages": ["proftpd"],
+    "icon": "FolderOpen",
+    "post_install": "systemctl enable --now proftpd",
+    "post_uninstall": "systemctl disable --now proftpd 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "syncthing",
+    "name": "Syncthing",
+    "category": "File Sharing",
+    "description": "Continuous file synchronization. Decentralized, private, peer-to-peer file sync between devices.",
+    "packages": ["syncthing"],
+    "icon": "FolderOpen",
+    "post_install": "systemctl enable --now syncthing@$USER",
+    "post_uninstall": "systemctl disable --now syncthing@$USER 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "owncloud",
+    "name": "ownCloud",
+    "category": "File Sharing",
+    "description": "Self-hosted file sync and share platform. Alternative to Dropbox with full data control.",
+    "packages": ["owncloud-files"],
+    "icon": "Cloud",
+    "post_install": "echo 'Configure ownCloud at http://your-server/owncloud'"
+  },
+  {
+    "id": "minio",
+    "name": "MinIO",
+    "category": "File Sharing",
+    "description": "High-performance S3-compatible object storage. Self-hosted, cloud-native storage server.",
+    "packages": ["minio"],
+    "icon": "Cloud",
+    "post_install": "systemctl enable --now minio",
+    "post_uninstall": "systemctl disable --now minio 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "filebrowser",
+    "name": "File Browser",
+    "category": "File Sharing",
+    "description": "Web-based file manager. Browse, upload, edit, and manage files from any device via web interface.",
+    "packages": ["filebrowser"],
+    "icon": "FolderOpen",
+    "post_install": "systemctl enable --now filebrowser",
+    "post_uninstall": "systemctl disable --now filebrowser 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "miniserve",
+    "name": "miniserve",
+    "category": "File Sharing",
+    "description": "Small, self-contained file server. Serve directories and files over HTTP with a beautiful UI.",
+    "packages": ["miniserve"],
+    "icon": "FolderOpen"
+  },
+  {
+    "id": "rclone",
+    "name": "rclone",
+    "category": "File Sharing",
+    "description": "Command-line program to manage files on cloud storage. Sync, copy, mount cloud storage locally.",
+    "packages": ["rclone"],
+    "icon": "Cloud"
+  },
+  {
+    "id": "s3cmd",
+    "name": "s3cmd",
+    "category": "File Sharing",
+    "description": "Command-line tool for managing Amazon S3 and other cloud storage services. Upload, download, sync.",
+    "packages": ["s3cmd"],
+    "icon": "Cloud"
+  },
+  {
+    "id": "lftp",
+    "name": "lftp",
+    "category": "File Sharing",
+    "description": "Sophisticated command-line FTP/HTTP client. Mirroring, parallel transfers, scripting support.",
+    "packages": ["lftp"],
+    "icon": "FolderOpen"
+  },
+  {
+    "id": "webdav",
+    "name": "WebDAV",
+    "category": "File Sharing",
+    "description": "Web-based Distributed Authoring and Versioning. HTTP-based file sharing and collaborative editing.",
+    "packages": ["apache2"],
+    "icon": "FolderOpen",
+    "post_install": "a2enmod dav dav_fs; systemctl reload apache2; echo 'Configure WebDAV in /etc/apache2/sites-available/'",
+    "post_uninstall": "a2dismod dav dav_fs 2>/dev/null; systemctl reload apache2 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "transmission",
+    "name": "Transmission",
+    "category": "Media",
+    "description": "Fast, lightweight BitTorrent client with web interface. Download and manage torrents remotely.",
+    "packages": ["transmission-daemon"],
+    "icon": "Download",
+    "post_install": "systemctl enable --now transmission-daemon",
+    "post_uninstall": "systemctl disable --now transmission-daemon 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "jellyfin",
+    "name": "Jellyfin",
+    "category": "Media",
+    "description": "Free media streaming server. Stream your movies, music, and TV shows to any device.",
+    "packages": ["jellyfin"],
+    "icon": "Play",
+    "post_install": "systemctl enable --now jellyfin",
+    "post_uninstall": "systemctl disable --now jellyfin 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "plex",
+    "name": "Plex Media Server",
+    "category": "Media",
+    "description": "Organize and stream your media library. Beautiful interface, wide device support, transcoding.",
+    "packages": ["plexmediaserver"],
+    "icon": "Play",
+    "post_install": "systemctl enable --now plexmediaserver",
+    "post_uninstall": "systemctl disable --now plexmediaserver 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "ffmpeg",
+    "name": "FFmpeg",
+    "category": "Media",
+    "description": "Complete multimedia framework. Record, convert, and stream audio and video. Essential tool for media processing.",
+    "packages": ["ffmpeg"],
+    "icon": "Video"
+  },
+  {
+    "id": "minidlna",
+    "name": "MiniDLNA",
+    "category": "Media",
+    "description": "Lightweight DLNA/UPnP media server. Stream media to smart TVs, game consoles, and media players.",
+    "packages": ["minidlna"],
+    "icon": "Play",
+    "post_install": "systemctl enable --now minidlna",
+    "post_uninstall": "systemctl disable --now minidlna 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "qbittorrent",
+    "name": "qBittorrent",
+    "category": "Media",
+    "description": "Feature-rich BitTorrent client with web interface. Lightweight, ad-free, with search engine.",
+    "packages": ["qbittorrent-nox"],
+    "icon": "Download",
+    "post_install": "echo 'Access web UI at http://your-server:8080 (default: admin/adminadmin)'"
+  },
+  {
+    "id": "deluge",
+    "name": "Deluge",
+    "category": "Media",
+    "description": "Lightweight, full-featured BitTorrent client. Web UI, GTK interface, plugin system.",
+    "packages": ["deluged", "deluge-web"],
+    "icon": "Download",
+    "post_install": "echo 'Start with: deluged --daemon && deluge-web --daemon'"
+  },
+  {
+    "id": "sabnzbd",
+    "name": "SABnzbd",
+    "category": "Media",
+    "description": "Usenet binary downloader. Automatic repair, verification, and extraction of NZB files.",
+    "packages": ["sabnzbdplus"],
+    "icon": "Download",
+    "post_install": "echo 'Access at http://your-server:8080'"
+  },
+  {
+    "id": "emby",
+    "name": "Emby Server",
+    "category": "Media",
+    "description": "Personal media server with rich interface. Stream to any device, organize movies and music.",
+    "packages": ["emby-server"],
+    "icon": "Play",
+    "post_install": "systemctl enable --now emby-server",
+    "post_uninstall": "systemctl disable --now emby-server 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "navidrome",
+    "name": "Navidrome",
+    "category": "Media",
+    "description": "Modern music server and streamer. Subsonic API compatible, lightweight, supports large music collections.",
+    "packages": ["navidrome"],
+    "icon": "Music",
+    "post_install": "systemctl enable --now navidrome",
+    "post_uninstall": "systemctl disable --now navidrome 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "icecast",
+    "name": "Icecast",
+    "category": "Media",
+    "description": "Streaming media server. Broadcast audio and video streams over the internet with low latency.",
+    "packages": ["icecast2"],
+    "icon": "Music",
+    "post_install": "systemctl enable --now icecast2",
+    "post_uninstall": "systemctl disable --now icecast2 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "liquidsoap",
+    "name": "Liquidsoap",
+    "category": "Media",
+    "description": "Audio streaming language. Flexible, powerful language for creating audio and video streams.",
+    "packages": ["liquidsoap"],
+    "icon": "Music"
+  },
+  {
+    "id": "darkice",
+    "name": "DarkIce",
+    "category": "Media",
+    "description": "Live audio streamer. Capture audio from sound card and stream to Icecast, Shoutcast servers.",
+    "packages": ["darkice"],
+    "icon": "Music"
+  },
+  {
+    "id": "imagemagick",
+    "name": "ImageMagick",
+    "category": "Media",
+    "description": "Image manipulation toolkit. Create, edit, compose, and convert bitmap images in 200+ formats.",
+    "packages": ["imagemagick"],
+    "icon": "Image"
+  },
+  {
+    "id": "ghostscript",
+    "name": "Ghostscript",
+    "category": "Media",
+    "description": "PostScript and PDF interpreter. Render, convert, and manipulate PDF and PostScript files.",
+    "packages": ["ghostscript"],
+    "icon": "FileText"
+  },
+  {
+    "id": "exiftool",
+    "name": "ExifTool",
+    "category": "Media",
+    "description": "Read, write, and edit meta information in image, audio, and video files. Comprehensive metadata tool.",
+    "packages": ["libimage-exiftool-perl"],
+    "icon": "Image"
+  },
+  {
+    "id": "sox",
+    "name": "SoX",
+    "category": "Media",
+    "description": "Sound eXchange — universal sound converter. Record, play, convert audio between formats.",
+    "packages": ["sox"],
+    "icon": "Music"
+  },
+  {
+    "id": "lame",
+    "name": "LAME MP3",
+    "category": "Media",
+    "description": "High-quality MP3 encoder. Convert audio files to MP3 format with excellent compression and quality.",
+    "packages": ["lame"],
+    "icon": "Music"
+  },
+  {
+    "id": "flac",
+    "name": "FLAC",
+    "category": "Media",
+    "description": "Free Lossless Audio Codec. Compress audio without quality loss, perfect for archiving music.",
+    "packages": ["flac"],
+    "icon": "Music"
+  },
+  {
+    "id": "vorbis-tools",
+    "name": "Ogg Vorbis Tools",
+    "category": "Media",
+    "description": "Command-line tools for Ogg Vorbis audio. Encode, decode, and play free, open-source audio files.",
+    "packages": ["vorbis-tools"],
+    "icon": "Music"
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "category": "Monitoring",
+    "description": "Open-source analytics and visualization platform. Beautiful dashboards for metrics, logs, and traces.",
+    "packages": ["grafana"],
+    "icon": "BarChart3",
+    "post_install": "systemctl enable --now grafana-server",
+    "post_uninstall": "systemctl disable --now grafana-server 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "prometheus",
+    "name": "Prometheus",
+    "category": "Monitoring",
+    "description": "Systems monitoring and alerting toolkit. Collect and store metrics as time series data with powerful queries.",
+    "packages": ["prometheus"],
+    "icon": "BarChart3",
+    "post_install": "systemctl enable --now prometheus",
+    "post_uninstall": "systemctl disable --now prometheus 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "node-exporter",
+    "name": "Node Exporter",
+    "category": "Monitoring",
+    "description": "Prometheus exporter for hardware and OS metrics. Exposes CPU, memory, disk, and network metrics.",
+    "packages": ["prometheus-node-exporter"],
+    "icon": "BarChart3",
+    "post_install": "systemctl enable --now prometheus-node-exporter",
+    "post_uninstall": "systemctl disable --now prometheus-node-exporter 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "netdata",
+    "name": "Netdata",
+    "category": "Monitoring",
+    "description": "Real-time performance monitoring. Thousands of metrics per second with zero configuration.",
+    "packages": ["netdata"],
+    "icon": "BarChart3",
+    "post_install": "systemctl enable --now netdata",
+    "post_uninstall": "systemctl disable --now netdata 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "matomo",
+    "name": "Matomo Analytics",
+    "category": "Monitoring",
+    "description": "Open-source web analytics alternative to Google Analytics. Full data ownership, GDPR compliant.",
+    "packages": ["matomo"],
+    "icon": "BarChart3",
+    "post_install": "echo 'Configure at http://your-server/matomo'"
+  },
+  {
+    "id": "kibana",
+    "name": "Kibana",
+    "category": "Monitoring",
+    "description": "Visualization platform for Elasticsearch. Interactive dashboards, log exploration, data analytics.",
+    "packages": ["kibana"],
+    "icon": "BarChart3",
+    "post_install": "systemctl enable --now kibana",
+    "post_uninstall": "systemctl disable --now kibana 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "logstash",
+    "name": "Logstash",
+    "category": "Monitoring",
+    "description": "Server-side data processing pipeline. Ingest, transform, and ship logs to Elasticsearch.",
+    "packages": ["logstash"],
+    "icon": "BarChart3",
+    "post_install": "systemctl enable --now logstash",
+    "post_uninstall": "systemctl disable --now logstash 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "filebeat",
+    "name": "Filebeat",
+    "category": "Monitoring",
+    "description": "Lightweight shipper for log data. Forward and centralize log files to Logstash or Elasticsearch.",
+    "packages": ["filebeat"],
+    "icon": "BarChart3",
+    "post_install": "systemctl enable --now filebeat",
+    "post_uninstall": "systemctl disable --now filebeat 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "nagios",
+    "name": "Nagios Core",
+    "category": "Monitoring",
+    "description": "Industry-standard monitoring system. Monitor hosts, services, network devices with alerting.",
+    "packages": ["nagios3"],
+    "icon": "BarChart3",
+    "post_install": "systemctl enable --now nagios3",
+    "post_uninstall": "systemctl disable --now nagios3 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "munin",
+    "name": "Munin",
+    "category": "Monitoring",
+    "description": "Networked resource monitoring tool. Collects and graphs system metrics with minimal configuration.",
+    "packages": ["munin", "munin-node"],
+    "icon": "BarChart3",
+    "post_install": "systemctl enable --now munin-node",
+    "post_uninstall": "systemctl disable --now munin-node 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "cacti",
+    "name": "Cacti",
+    "category": "Monitoring",
+    "description": "Network monitoring and graphing tool. RRDtool-based, SNMP data collection, customizable graphs.",
+    "packages": ["cacti"],
+    "icon": "BarChart3",
+    "post_install": "echo 'Configure at http://your-server/cacti'"
+  },
+  {
+    "id": "awstats",
+    "name": "AWStats",
+    "category": "Monitoring",
+    "description": "Log file analyzer for web, mail, and FTP servers. Generate detailed statistics from server logs.",
+    "packages": ["awstats"],
+    "icon": "BarChart3",
+    "post_install": "echo 'Configure /etc/awstats/awstats.conf and access via web interface'"
+  },
+  {
+    "id": "goaccess",
+    "name": "GoAccess",
+    "category": "Monitoring",
+    "description": "Real-time web log analyzer. Interactive terminal-based dashboard for Apache and Nginx logs.",
+    "packages": ["goaccess"],
+    "icon": "BarChart3"
+  },
+  {
+    "id": "glances",
+    "name": "Glances",
+    "category": "Monitoring",
+    "description": "Cross-platform system monitoring tool. Web interface, RPC API, alerts, and exports to various backends.",
+    "packages": ["glances"],
+    "icon": "Activity"
+  },
+  {
+    "id": "vnstat",
+    "name": "vnStat",
+    "description": "Network traffic monitor. Track bandwidth usage over time with daily, monthly, and yearly reports.",
+    "category": "Monitoring",
+    "packages": ["vnstat"],
+    "icon": "Network",
+    "post_install": "systemctl enable --now vnstat",
+    "post_uninstall": "systemctl disable --now vnstat 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "sysstat",
+    "name": "sysstat",
+    "category": "Monitoring",
+    "description": "System performance tools. Includes sar, iostat, mpstat for comprehensive system monitoring.",
+    "packages": ["sysstat"],
+    "icon": "Activity",
+    "post_install": "systemctl enable --now sysstat",
+    "post_uninstall": "systemctl disable --now sysstat 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "lm-sensors",
+    "name": "lm-sensors",
+    "category": "Monitoring",
+    "description": "Hardware health monitoring. Monitor CPU temperature, fan speeds, voltage levels on Linux systems.",
+    "packages": ["lm-sensors"],
+    "icon": "Thermometer"
+  },
+  {
+    "id": "sysbench",
+    "name": "sysbench",
+    "category": "Monitoring",
+    "description": "System performance benchmark. Test CPU, memory, file I/O, mutex, and database performance.",
+    "packages": ["sysbench"],
+    "icon": "Gauge"
+  },
+  {
+    "id": "rsyslog",
+    "name": "rsyslog",
+    "category": "Monitoring",
+    "description": "Reliable system and kernel logging daemon. High-performance, modular, centralized log management.",
+    "packages": ["rsyslog"],
+    "icon": "ScrollText",
+    "post_install": "systemctl enable --now rsyslog",
+    "post_uninstall": "systemctl disable --now rsyslog 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "syslog-ng",
+    "name": "syslog-ng",
+    "category": "Monitoring",
+    "description": "Next-generation syslog daemon. Advanced filtering, encryption, and log management capabilities.",
+    "packages": ["syslog-ng"],
+    "icon": "ScrollText",
+    "post_install": "systemctl enable --now syslog-ng",
+    "post_uninstall": "systemctl disable --now syslog-ng 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "htop",
+    "name": "htop",
+    "category": "System Tools",
+    "description": "Interactive process viewer. Colorful, user-friendly alternative to top. Monitor CPU, memory, and processes.",
+    "packages": ["htop"],
+    "icon": "Activity"
+  },
+  {
+    "id": "tmux",
+    "name": "tmux",
+    "category": "System Tools",
+    "description": "Terminal multiplexer. Run multiple terminal sessions in one window, detach and reattach sessions.",
+    "packages": ["tmux"],
+    "icon": "Terminal"
+  },
+  {
+    "id": "rsync",
+    "name": "rsync",
+    "category": "System Tools",
+    "description": "Fast, versatile file copying tool. Efficiently synchronize files and directories locally and remotely.",
+    "packages": ["rsync"],
+    "icon": "Copy"
+  },
+  {
+    "id": "vim",
+    "name": "Vim",
+    "category": "System Tools",
+    "description": "Highly configurable text editor. Powerful modal editing, extensive plugin ecosystem, keyboard-driven workflow.",
+    "packages": ["vim"],
+    "icon": "FileText"
+  },
+  {
+    "id": "nano",
+    "name": "nano",
+    "category": "System Tools",
+    "description": "Simple, user-friendly text editor. Easy to learn, perfect for quick edits and beginners.",
+    "packages": ["nano"],
+    "icon": "FileText"
+  },
+  {
+    "id": "emacs",
+    "name": "Emacs",
+    "category": "System Tools",
+    "description": "Extensible, customizable text editor. An entire computing environment with org-mode, email, and more.",
+    "packages": ["emacs-nox"],
+    "icon": "FileText"
+  },
+  {
+    "id": "wget",
+    "name": "wget",
+    "category": "System Tools",
+    "description": "Non-interactive network downloader. Retrieve files via HTTP, HTTPS, and FTP protocols.",
+    "packages": ["wget"],
+    "icon": "Download"
+  },
+  {
+    "id": "curl",
+    "name": "curl",
+    "category": "System Tools",
+    "description": "Command-line tool for transferring data with URLs. Supports HTTP, HTTPS, FTP, and many more protocols.",
+    "packages": ["curl"],
+    "icon": "ArrowDownUp"
+  },
+  {
+    "id": "net-tools",
+    "name": "Network Tools",
+    "category": "System Tools",
+    "description": "Classic networking utilities including ifconfig, netstat, route, arp. Essential network diagnostics.",
+    "packages": ["net-tools"],
+    "icon": "Network"
+  },
+  {
+    "id": "screen",
+    "name": "screen",
+    "category": "System Tools",
+    "description": "Terminal multiplexer with session management. Keep processes running after disconnecting from SSH.",
+    "packages": ["screen"],
+    "icon": "Terminal"
+  },
+  {
+    "id": "zsh",
+    "name": "Zsh",
+    "category": "System Tools",
+    "description": "Extended Bourne shell with improvements. Auto-completion, spell correction, themes, and plugins via Oh My Zsh.",
+    "packages": ["zsh"],
+    "icon": "Terminal"
+  },
+  {
+    "id": "fish",
+    "name": "Fish Shell",
+    "category": "System Tools",
+    "description": "Smart, user-friendly command line shell. Syntax highlighting, autosuggestions, web-based configuration.",
+    "packages": ["fish"],
+    "icon": "Terminal"
+  },
+  {
+    "id": "mc",
+    "name": "Midnight Commander",
+    "category": "System Tools",
+    "description": "Visual file manager for the terminal. Dual-pane interface, built-in editor, archive browsing.",
+    "packages": ["mc"],
+    "icon": "FolderOpen"
+  },
+  {
+    "id": "tree",
+    "name": "tree",
+    "category": "System Tools",
+    "description": "Recursive directory listing command. Visual tree display of files and directories.",
+    "packages": ["tree"],
+    "icon": "FolderTree"
+  },
+  {
+    "id": "jq",
+    "name": "jq",
+    "category": "System Tools",
+    "description": "Lightweight command-line JSON processor. Query, filter, and transform JSON data with a simple language.",
+    "packages": ["jq"],
+    "icon": "Braces"
+  },
+  {
+    "id": "ncdu",
+    "name": "ncdu",
+    "category": "System Tools",
+    "description": "NCurses Disk Usage analyzer. Fast, interactive disk space explorer with sort-by-size navigation.",
+    "packages": ["ncdu"],
+    "icon": "HardDrive"
+  },
+  {
+    "id": "iotop",
+    "name": "iotop",
+    "category": "System Tools",
+    "description": "I/O monitoring tool. Shows per-process disk I/O usage in real-time, similar to top for I/O.",
+    "packages": ["iotop"],
+    "icon": "HardDrive"
+  },
+  {
+    "id": "nmon",
+    "name": "nmon",
+    "category": "System Tools",
+    "description": "Performance monitoring tool. CPU, memory, network, disk, top processes — all in one screen.",
+    "packages": ["nmon"],
+    "icon": "Activity"
+  },
+  {
+    "id": "bpytop",
+    "name": "bpytop",
+    "category": "System Tools",
+    "description": "Beautiful resource monitor. CPU, RAM, disks, network, and processes in a terminal UI with themes.",
+    "packages": ["bpytop"],
+    "icon": "Activity"
+  },
+  {
+    "id": "logrotate",
+    "name": "Logrotate",
+    "category": "System Tools",
+    "description": "Log rotation utility. Automatically compress, rotate, and remove old log files to save disk space.",
+    "packages": ["logrotate"],
+    "icon": "ScrollText"
+  },
+  {
+    "id": "sudo",
+    "name": "sudo",
+    "category": "System Tools",
+    "description": "Execute commands as another user (typically root). Fine-grained access control and audit logging.",
+    "packages": ["sudo"],
+    "icon": "Shield"
+  },
+  {
+    "id": "unzip",
+    "name": "unzip",
+    "category": "System Tools",
+    "description": "Extract, test, and list ZIP archive files. Essential utility for decompressing .zip archives.",
+    "packages": ["unzip"],
+    "icon": "Archive"
+  },
+  {
+    "id": "zip",
+    "name": "zip",
+    "category": "System Tools",
+    "description": "Create, modify, and extract ZIP archive files. Compress files for storage or transfer.",
+    "packages": ["zip"],
+    "icon": "Archive"
+  },
+  {
+    "id": "p7zip",
+    "name": "7-Zip",
+    "category": "System Tools",
+    "description": "File archiver with high compression ratio. Supports 7z, ZIP, RAR, TAR, GZIP, BZIP2, and more.",
+    "packages": ["p7zip-full"],
+    "icon": "Archive"
+  },
+  {
+    "id": "rar",
+    "name": "RAR",
+    "category": "System Tools",
+    "description": "RAR archive format support. Create and extract RAR archives with strong compression.",
+    "packages": ["rar"],
+    "icon": "Archive"
+  },
+  {
+    "id": "aptitude",
+    "name": "aptitude",
+    "category": "System Tools",
+    "description": "High-level package manager for APT. Dependency resolution, search, and interactive text interface.",
+    "packages": ["aptitude"],
+    "icon": "Package"
+  },
+  {
+    "id": "smartmontools",
+    "name": "smartmontools",
+    "category": "System Tools",
+    "description": "SMART disk monitoring tools. Monitor hard drive health, predict failures, run self-tests.",
+    "packages": ["smartmontools"],
+    "icon": "HardDrive",
+    "post_install": "systemctl enable --now smartd",
+    "post_uninstall": "systemctl disable --now smartd 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "hdparm",
+    "name": "hdparm",
+    "category": "System Tools",
+    "description": "Get/set hard disk parameters. Benchmark disk performance, manage power settings, enable DMA.",
+    "packages": ["hdparm"],
+    "icon": "HardDrive"
+  },
+  {
+    "id": "parted",
+    "name": "GNU Parted",
+    "category": "System Tools",
+    "description": "Disk partitioning tool. Create, delete, resize, move, and copy disk partitions.",
+    "packages": ["parted"],
+    "icon": "HardDrive"
+  },
+  {
+    "id": "gdisk",
+    "name": "GPT fdisk",
+    "category": "System Tools",
+    "description": "GPT partition table manipulator. Create and manipulate GUID Partition Table (GPT) disks.",
+    "packages": ["gdisk"],
+    "icon": "HardDrive"
+  },
+  {
+    "id": "lvm2",
+    "name": "LVM2",
+    "category": "System Tools",
+    "description": "Logical Volume Manager. Create, resize, and manage logical volumes across multiple physical disks.",
+    "packages": ["lvm2"],
+    "icon": "HardDrive",
+    "post_install": "systemctl enable --now lvm2-lvmpolld",
+    "post_uninstall": "systemctl disable --now lvm2-lvmpolld 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "stress",
+    "name": "stress",
+    "category": "System Tools",
+    "description": "System stress testing tool. Impose configurable load on CPU, memory, I/O, and disk subsystems.",
+    "packages": ["stress"],
+    "icon": "Cpu"
+  },
+  {
+    "id": "stress-ng",
+    "name": "stress-ng",
+    "category": "System Tools",
+    "description": "Enhanced stress testing tool. Over 200 stress methods for CPU, memory, disk, network, and more.",
+    "packages": ["stress-ng"],
+    "icon": "Cpu"
+  },
+  {
+    "id": "cpufrequtils",
+    "name": "CPU Frequency Utils",
+    "category": "System Tools",
+    "description": "CPU frequency scaling utilities. Monitor and control CPU governor settings for power/performance tuning.",
+    "packages": ["cpufrequtils"],
+    "icon": "Cpu"
+  },
+  {
+    "id": "irqbalance",
+    "name": "irqbalance",
+    "category": "System Tools",
+    "description": "Distribute hardware interrupts across processors. Improve system performance on multi-core systems.",
+    "packages": ["irqbalance"],
+    "icon": "Cpu",
+    "post_install": "systemctl enable --now irqbalance",
+    "post_uninstall": "systemctl disable --now irqbalance 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "bind9",
+    "name": "BIND DNS Server",
+    "category": "Networking",
+    "description": "Industry-standard DNS server. Authoritative and recursive DNS, DNSSEC support.",
+    "packages": ["bind9", "bind9-utils"],
+    "icon": "Network",
+    "post_install": "systemctl enable --now named",
+    "post_uninstall": "systemctl disable --now named 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "dnsmasq",
+    "name": "dnsmasq",
+    "category": "Networking",
+    "description": "Lightweight DNS forwarder and DHCP server. Perfect for small networks and ad-blocking with Pi-hole.",
+    "packages": ["dnsmasq"],
+    "icon": "Network",
+    "post_install": "systemctl enable --now dnsmasq",
+    "post_uninstall": "systemctl disable --now dnsmasq 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "avahi-daemon",
+    "name": "Avahi (mDNS)",
+    "category": "Networking",
+    "description": "Multicast DNS/DNS-SD service discovery. Access your server by hostname (e.g., server.local) on local network.",
+    "packages": ["avahi-daemon"],
+    "icon": "Network",
+    "post_install": "systemctl enable --now avahi-daemon",
+    "post_uninstall": "systemctl disable --now avahi-daemon 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "openvpn",
+    "name": "OpenVPN",
+    "category": "Networking",
+    "description": "Full-featured SSL VPN solution. Secure remote access to your network with SSL/TLS encryption.",
+    "packages": ["openvpn"],
+    "icon": "GlobeLock",
+    "post_install": "echo 'Configure OpenVPN with your .conf files in /etc/openvpn/'"
+  },
+  {
+    "id": "strongswan",
+    "name": "strongSwan (IPsec)",
+    "category": "Networking",
+    "description": "IPsec-based VPN solution. Site-to-site and remote access VPN with strong encryption.",
+    "packages": ["strongswan"],
+    "icon": "GlobeLock",
+    "post_install": "systemctl enable --now strongswan",
+    "post_uninstall": "systemctl disable --now strongswan 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "pihole",
+    "name": "Pi-hole",
+    "category": "Networking",
+    "description": "Network-wide ad blocker. Block ads and trackers on all devices on your network via DNS-level filtering.",
+    "packages": ["pi-hole"],
+    "icon": "Shield",
+    "post_install": "echo 'Pi-hole installed. Run: pihole -a -p to set admin password.'",
+    "post_uninstall": "pihole uninstall 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "tor",
+    "name": "Tor",
+    "category": "Networking",
+    "description": "Anonymous communication network. Route traffic through volunteer overlay network for privacy.",
+    "packages": ["tor"],
+    "icon": "GlobeLock",
+    "post_install": "systemctl enable --now tor",
+    "post_uninstall": "systemctl disable --now tor 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "tailscale",
+    "name": "Tailscale",
+    "category": "Networking",
+    "description": "Zero-config VPN built on WireGuard. Connect devices securely without opening ports or managing keys.",
+    "packages": ["tailscale"],
+    "icon": "GlobeLock",
+    "post_install": "systemctl enable --now tailscale; tailscale up",
+    "post_uninstall": "systemctl disable --now tailscale 2>/dev/null; tailscale logout 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "zerotier",
+    "name": "ZeroTier",
+    "category": "Networking",
+    "description": "Software-defined networking. Create secure, managed virtual networks across devices worldwide.",
+    "packages": ["zerotier-one"],
+    "icon": "GlobeLock",
+    "post_install": "systemctl enable --now zerotier-one",
+    "post_uninstall": "systemctl disable --now zerotier-one 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "tcpdump",
+    "name": "tcpdump",
+    "category": "Networking",
+    "description": "Command-line network packet analyzer. Capture and analyze network traffic for debugging and security.",
+    "packages": ["tcpdump"],
+    "icon": "Network"
+  },
+  {
+    "id": "wireshark",
+    "name": "Wireshark (TShark)",
+    "category": "Networking",
+    "description": "Network protocol analyzer. Deep inspection of hundreds of protocols, live capture and offline analysis.",
+    "packages": ["tshark"],
+    "icon": "Network"
+  },
+  {
+    "id": "iperf3",
+    "name": "iperf3",
+    "category": "Networking",
+    "description": "Network bandwidth measurement tool. Test maximum TCP and UDP bandwidth performance.",
+    "packages": ["iperf3"],
+    "icon": "Network"
+  },
+  {
+    "id": "dig",
+    "name": "DNS Utilities (dig)",
+    "category": "Networking",
+    "description": "DNS lookup utility. Query DNS servers, troubleshoot DNS problems, test DNS configurations.",
+    "packages": ["dnsutils"],
+    "icon": "Search"
+  },
+  {
+    "id": "traceroute",
+    "name": "traceroute",
+    "category": "Networking",
+    "description": "Trace the route packets take across the network. Identify network path and latency issues.",
+    "packages": ["traceroute"],
+    "icon": "Route"
+  },
+  {
+    "id": "mtr",
+    "name": "mtr",
+    "category": "Networking",
+    "description": "Network diagnostic tool combining ping and traceroute. Real-time network path analysis.",
+    "packages": ["mtr-tiny"],
+    "icon": "Network"
+  },
+  {
+    "id": "socat",
+    "name": "socat",
+    "category": "Networking",
+    "description": "Multipurpose relay for bidirectional data transfer. TCP/UDP forwarding, port proxying, protocol bridging.",
+    "packages": ["socat"],
+    "icon": "Network"
+  },
+  {
+    "id": "stunnel",
+    "name": "stunnel",
+    "category": "Networking",
+    "description": "TLS/SSL tunnel for unencrypted connections. Add encryption to existing services without modifying them.",
+    "packages": ["stunnel4"],
+    "icon": "Shield",
+    "post_install": "systemctl enable --now stunnel4",
+    "post_uninstall": "systemctl disable --now stunnel4 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "squid",
+    "name": "Squid Proxy",
+    "category": "Networking",
+    "description": "Caching proxy for the Web. Accelerate web servers, filter content, reduce bandwidth usage.",
+    "packages": ["squid"],
+    "icon": "Network",
+    "post_install": "systemctl enable --now squid",
+    "post_uninstall": "systemctl disable --now squid 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "tinyproxy",
+    "name": "Tinyproxy",
+    "category": "Networking",
+    "description": "Lightweight HTTP/HTTPS proxy daemon. Simple, fast, minimal resource usage for basic proxy needs.",
+    "packages": ["tinyproxy"],
+    "icon": "Network",
+    "post_install": "systemctl enable --now tinyproxy",
+    "post_uninstall": "systemctl disable --now tinyproxy 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "netcat",
+    "name": "netcat",
+    "category": "Networking",
+    "description": "Swiss army knife for network connections. Read/write data across network connections, port scanning.",
+    "packages": ["netcat-openbsd"],
+    "icon": "Network"
+  },
+  {
+    "id": "sshuttle",
+    "name": "sshuttle",
+    "category": "Networking",
+    "description": "Transparent proxy server that works as a poor man's VPN. Forward traffic over SSH.",
+    "packages": ["sshuttle"],
+    "icon": "GlobeLock"
+  },
+  {
+    "id": "iftop",
+    "name": "iftop",
+    "category": "Networking",
+    "description": "Display bandwidth usage on network interface. Real-time network traffic monitoring per connection.",
+    "packages": ["iftop"],
+    "icon": "Network"
+  },
+  {
+    "id": "speedtest-cli",
+    "name": "Speedtest CLI",
+    "category": "Networking",
+    "description": "Internet connection speed test from command line. Test download, upload speeds via Ookla servers.",
+    "packages": ["speedtest-cli"],
+    "icon": "Gauge"
+  },
+  {
+    "id": "bmon",
+    "name": "bmon",
+    "category": "Networking",
+    "description": "Bandwidth monitor and rate estimator. Visual, real-time network interface statistics.",
+    "packages": ["bmon"],
+    "icon": "Network"
+  },
+  {
+    "id": "ntp",
+    "name": "NTP",
+    "category": "Networking",
+    "description": "Network Time Protocol daemon. Synchronize system clock with internet time servers for accurate timestamps.",
+    "packages": ["ntp"],
+    "icon": "Clock",
+    "post_install": "systemctl enable --now ntp",
+    "post_uninstall": "systemctl disable --now ntp 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "chrony",
+    "name": "Chrony",
+    "category": "Networking",
+    "description": "Versatile NTP implementation. Better than ntpd for systems that are not always running.",
+    "packages": ["chrony"],
+    "icon": "Clock",
+    "post_install": "systemctl enable --now chrony",
+    "post_uninstall": "systemctl disable --now chrony 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "geoip",
+    "name": "GeoIP Database",
+    "category": "Networking",
+    "description": "IP geolocation database. Determine geographic location of visitors by their IP address.",
+    "packages": ["geoip-bin", "geoip-database"],
+    "icon": "MapPin"
+  },
+  {
+    "id": "postfix",
+    "name": "Postfix",
+    "category": "Email",
+    "description": "Mail transfer agent (MTA). Fast, secure, easy-to-configure SMTP server for sending and receiving email.",
+    "packages": ["postfix"],
+    "icon": "Mail",
+    "post_install": "systemctl enable --now postfix",
+    "post_uninstall": "systemctl disable --now postfix 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "dovecot",
+    "name": "Dovecot",
+    "category": "Email",
+    "description": "Secure IMAP and POP3 mail server. Fast, reliable, supports mailbox indexing and full-text search.",
+    "packages": ["dovecot-imapd", "dovecot-pop3d"],
+    "icon": "Mail",
+    "post_install": "systemctl enable --now dovecot",
+    "post_uninstall": "systemctl disable --now dovecot 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "roundcube",
+    "name": "Roundcube",
+    "category": "Email",
+    "description": "Browser-based IMAP webmail client. Modern interface, MIME support, address book, spell checking.",
+    "packages": ["roundcube", "roundcube-mysql", "roundcube-plugins"],
+    "icon": "Mail",
+    "post_install": "echo 'Access at http://your-server/roundcube'"
+  },
+  {
+    "id": "opendkim",
+    "name": "OpenDKIM",
+    "category": "Email",
+    "description": "DomainKeys Identified Mail implementation. Signs and verifies email messages for authentication.",
+    "packages": ["opendkim"],
+    "icon": "Mail",
+    "post_install": "systemctl enable --now opendkim",
+    "post_uninstall": "systemctl disable --now opendkim 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "opendmarc",
+    "name": "OpenDMARC",
+    "category": "Email",
+    "description": "Domain-based Message Authentication, Reporting and Conformance. SPF and DKIM policy enforcement.",
+    "packages": ["opendmarc"],
+    "icon": "Mail",
+    "post_install": "systemctl enable --now opendmarc",
+    "post_uninstall": "systemctl disable --now opendmarc 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "rainloop",
+    "name": "Rainloop",
+    "category": "Email",
+    "description": "Fast, lightweight webmail client. Modern interface, multiple accounts, PGP encryption support.",
+    "packages": ["rainloop"],
+    "icon": "Mail",
+    "post_install": "echo 'Access admin at http://your-server/rainloop/?admin'"
+  },
+  {
+    "id": "mosquitto",
+    "name": "Mosquitto (MQTT)",
+    "category": "IoT",
+    "description": "Lightweight MQTT message broker. Connect IoT devices, smart home sensors, and home automation systems.",
+    "packages": ["mosquitto", "mosquitto-clients"],
+    "icon": "Cpu",
+    "post_install": "systemctl enable --now mosquitto",
+    "post_uninstall": "systemctl disable --now mosquitto 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "homebridge",
+    "name": "Homebridge",
+    "category": "IoT",
+    "description": "HomeKit support for non-HomeKit devices. Bridge smart home devices to Apple HomeKit.",
+    "packages": ["homebridge"],
+    "icon": "Cpu",
+    "post_install": "systemctl enable --now homebridge",
+    "post_uninstall": "systemctl disable --now homebridge 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "home-assistant",
+    "name": "Home Assistant",
+    "category": "IoT",
+    "description": "Open-source home automation. Track and control all devices from a single interface with powerful automations.",
+    "packages": ["homeassistant"],
+    "icon": "Cpu",
+    "post_install": "systemctl enable --now home-assistant",
+    "post_uninstall": "systemctl disable --now home-assistant 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "openhab",
+    "name": "openHAB",
+    "category": "IoT",
+    "description": "Vendor-agnostic home automation. Integrate hundreds of smart home technologies into one system.",
+    "packages": ["openhab"],
+    "icon": "Cpu",
+    "post_install": "systemctl enable --now openhab",
+    "post_uninstall": "systemctl disable --now openhab 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "node-red",
+    "name": "Node-RED",
+    "category": "IoT",
+    "description": "Flow-based programming for IoT. Wire together devices, APIs, and online services with visual editor.",
+    "packages": ["nodered"],
+    "icon": "Cpu",
+    "post_install": "systemctl enable --now nodered",
+    "post_uninstall": "systemctl disable --now nodered 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "domoticz",
+    "name": "Domoticz",
+    "category": "IoT",
+    "description": "Home automation system. Control and monitor smart home devices, create automation rules.",
+    "packages": ["domoticz"],
+    "icon": "Cpu",
+    "post_install": "systemctl enable --now domoticz",
+    "post_uninstall": "systemctl disable --now domoticz 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "zigbee2mqtt",
+    "name": "Zigbee2MQTT",
+    "category": "IoT",
+    "description": "Bridge Zigbee devices to MQTT. Control Zigbee smart home devices without vendor hub.",
+    "packages": ["zigbee2mqtt"],
+    "icon": "Cpu",
+    "post_install": "systemctl enable --now zigbee2mqtt",
+    "post_uninstall": "systemctl disable --now zigbee2mqtt 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "motion",
+    "name": "Motion (Camera)",
+    "category": "IoT",
+    "description": "Motion detection and surveillance software. Monitor video cameras, detect movement, capture images.",
+    "packages": ["motion"],
+    "icon": "Camera",
+    "post_install": "systemctl enable --now motion",
+    "post_uninstall": "systemctl disable --now motion 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "zoneminder",
+    "name": "ZoneMinder",
+    "category": "IoT",
+    "description": "Full-featured video surveillance system. Monitor, record, and analyze security camera feeds.",
+    "packages": ["zoneminder"],
+    "icon": "Camera",
+    "post_install": "systemctl enable --now zoneminder",
+    "post_uninstall": "systemctl disable --now zoneminder 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "wordpress",
+    "name": "WordPress",
+    "category": "CMS",
+    "description": "World's most popular CMS. Blogs, websites, e-commerce — powered by PHP and MySQL/MariaDB.",
+    "packages": ["wordpress"],
+    "icon": "Globe",
+    "post_install": "echo 'Access at http://your-server/wordpress'"
+  },
+  {
+    "id": "drupal",
+    "name": "Drupal",
+    "category": "CMS",
+    "description": "Open-source content management framework. Enterprise-grade CMS with powerful module ecosystem.",
+    "packages": ["drupal"],
+    "icon": "Globe",
+    "post_install": "echo 'Configure Drupal at http://your-server/drupal'"
+  },
+  {
+    "id": "joomla",
+    "name": "Joomla",
+    "category": "CMS",
+    "description": "Free, open-source CMS. Flexible, extensible content management with thousands of extensions.",
+    "packages": ["joomla"],
+    "icon": "Globe",
+    "post_install": "echo 'Configure Joomla at http://your-server/joomla'"
+  },
+  {
+    "id": "ghost",
+    "name": "Ghost",
+    "category": "CMS",
+    "description": "Professional publishing platform. Fast, minimal blogging platform built on Node.js for modern publishers.",
+    "packages": ["ghost"],
+    "icon": "Globe",
+    "post_install": "echo 'Access Ghost at http://your-server:2368'"
+  },
+  {
+    "id": "dokuwiki",
+    "name": "DokuWiki",
+    "category": "CMS",
+    "description": "Simple, no-database wiki. Easy to use, syntax highlighting, access control lists, extensible via plugins.",
+    "packages": ["dokuwiki"],
+    "icon": "Book",
+    "post_install": "echo 'Access at http://your-server/dokuwiki'"
+  },
+  {
+    "id": "mediawiki",
+    "name": "MediaWiki",
+    "category": "CMS",
+    "description": "Free wiki software. Powered Wikipedia, highly customizable, multi-language, extensive extension system.",
+    "packages": ["mediawiki"],
+    "icon": "Book",
+    "post_install": "echo 'Configure at http://your-server/mediawiki'"
+  },
+  {
+    "id": "bookstack",
+    "name": "BookStack",
+    "category": "CMS",
+    "description": "Simple, self-hosted documentation platform. Organize knowledge in books, chapters, and pages.",
+    "packages": ["bookstack"],
+    "icon": "Book",
+    "post_install": "echo 'Access BookStack at http://your-server/bookstack'"
+  },
+  {
+    "id": "wikijs",
+    "name": "Wiki.js",
+    "category": "CMS",
+    "description": "Modern, powerful wiki engine. Markdown support, Git sync, access control, beautiful interface.",
+    "packages": ["wikijs"],
+    "icon": "Book",
+    "post_install": "systemctl enable --now wikijs",
+    "post_uninstall": "systemctl disable --now wikijs 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "hedgedoc",
+    "name": "HedgeDoc",
+    "category": "CMS",
+    "description": "Real-time collaborative markdown editor. Fork of CodiMD, great for documentation and note-taking.",
+    "packages": ["hedgedoc"],
+    "icon": "Book",
+    "post_install": "systemctl enable --now hedgedoc",
+    "post_uninstall": "systemctl disable --now hedgedoc 2>/dev/null; apt-get autoremove -y"
+  },
+  {
+    "id": "rsnapshot",
+    "name": "rsnapshot",
+    "category": "Backup",
+    "description": "Filesystem snapshot utility using rsync. Incremental backups with hard links for efficient storage.",
+    "packages": ["rsnapshot"],
+    "icon": "HardDrive"
+  },
+  {
+    "id": "borgbackup",
+    "name": "Borg Backup",
+    "category": "Backup",
+    "description": "Deduplicating backup program. Compression, authenticated encryption, efficient storage of backups.",
+    "packages": ["borgbackup"],
+    "icon": "HardDrive"
+  },
+  {
+    "id": "restic",
+    "name": "Restic",
+    "category": "Backup",
+    "description": "Fast, secure backup program. Encrypted, efficient, easy to use. Supports local, SFTP, S3, and cloud backends.",
+    "packages": ["restic"],
+    "icon": "HardDrive"
+  },
+  {
+    "id": "duplicity",
+    "name": "Duplicity",
+    "category": "Backup",
+    "description": "Encrypted bandwidth-efficient backups. Uses rsync algorithm, supports many backend storage options.",
+    "packages": ["duplicity"],
+    "icon": "HardDrive"
+  },
+  {
+    "id": "cryptsetup",
+    "name": "LUKS Encryption",
+    "category": "Security",
+    "description": "Disk encryption setup. Encrypt partitions, USB drives, and storage devices with LUKS.",
+    "packages": ["cryptsetup"],
+    "icon": "Lock"
+  },
+  {
+    "id": "ecryptfs",
+    "name": "eCryptfs",
+    "category": "Security",
+    "description": "POSIX-compliant enterprise cryptographic stacked filesystem. Encrypt individual files and directories.",
+    "packages": ["ecryptfs-utils"],
+    "icon": "Lock"
+  }
+]

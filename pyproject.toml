@@ -1,0 +1,46 @@
+[project]
+name = "systemhelm"
+version = "1.0.0"
+description = "Linux Debian server management dashboard"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "gunicorn>=23.0.0",
+    "httpx>=0.27.0",
+    "pamela>=1.2.0",
+    "PyJWT>=2.8.0",
+    "pyotp>=2.9.0",
+    "cryptography>=44.0.0",
+    "segno>=1.6.0",
+    "psutil>=6.0.0",
+    "python-multipart>=0.0.9",
+    "websockets>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["backend*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["backend/tests"]
+pythonpath = ["."]
+
+[tool.ruff.lint]
+# Minimal lint gate: pyflakes (F) + pycodestyle error subsets (E4/E7/E9).
+# Deliberately NOT enabling E501 (line length), isort (I), or quote rules
+# to avoid reformatting unrelated code.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.uvicorn]
+app = "backend.app.main:app"
+host = "127.0.0.1"
+port = 5252
+reload = true

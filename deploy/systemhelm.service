@@ -1,0 +1,38 @@
+[Unit]
+Description=SystemHelm - Server Management Web App
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/systemhelm
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/systemhelm/.venv/bin
+EnvironmentFile=/opt/systemhelm/.env
+ExecStart=/opt/systemhelm/.venv/bin/gunicorn backend.app.main:app \
+  --bind 0.0.0.0:5252 \
+  --workers 2 \
+  --worker-class uvicorn.workers.UvicornWorker \
+  --timeout 120 \
+  --access-logfile - \
+  --error-logfile -
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=100000
+PrivateTmp=true
+ProtectSystem=false
+# Must be false so the File Manager (default browse root /home, plus /root)
+# can create, edit, upload, and delete files under the user's isolated UID/GID.
+ProtectHome=false
+ProtectKernelTunables=true
+ProtectControlGroups=true
+PrivateDevices=true
+UMask=0027
+NoNewPrivileges=true
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=systemhelm
+
+[Install]
+WantedBy=multi-user.target

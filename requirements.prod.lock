@@ -1,0 +1,33 @@
+# SystemHelm production runtime dependencies (pinned).
+# Generated from requirements.lock by dropping dev/test tooling
+# (pytest, pytest-asyncio, ruff, pip-audit, basedpyright and their
+# transitive-only deps). Installed by deploy/setup.sh, deploy/upgrade.sh
+# and deploy/deploy.sh. requirements.lock keeps the full set for CI/dev.
+annotated-doc==0.0.4
+annotated-types==0.7.0
+anyio==4.13.0
+certifi==2026.2.25
+cffi==2.0.0
+click==8.3.3
+cryptography==48.0.0
+fastapi==0.135.3
+gunicorn==25.3.0
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.15
+packaging==26.0
+pamela==1.2.0
+psutil==7.2.2
+pycparser==3.0
+pydantic==2.12.5
+pydantic_core==2.41.5
+PyJWT==2.14.0
+PyOTP==2.10.0
+python-multipart==0.0.31
+segno==1.6.6
+starlette==1.3.1
+typing-inspection==0.4.2
+typing_extensions==4.15.0
+uvicorn==0.44.0
+websockets==16.0
